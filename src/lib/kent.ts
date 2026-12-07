@@ -416,7 +416,12 @@ export const WINE_PAGE: ProjectPageData = {
     {
       id: "the-making",
       title: "The making",
-      details: [{ label: "Watch", value: "This Is Where Wine Was Born (I Made It Here)", href: "https://www.youtube.com/watch?v=s7SWJymYjB0" }],
+      details: [
+        { label: "Lechkhumi", value: "Two thirds, made in qvevri" },
+        { label: "Imereti", value: "One third, made in acacia barrels" },
+        { label: "Finish", value: "Stainless steel" },
+        { label: "Watch", value: "This Is Where Wine Was Born (I Made It Here)", href: "https://www.youtube.com/watch?v=s7SWJymYjB0" },
+      ],
     },
   ],
   photos: [
