@@ -349,7 +349,7 @@ export const CONTACT = {
   one Kent hasn't given yet. It stays off the page until he does, so nothing on these pages is a guess.
 */
 export type Detail = { label: string; value: string | null; href?: string };
-export type PageSection = { id: string; title: string; aside?: string; body?: string | null; details?: Detail[] };
+export type PageSection = { id: string; title: string; aside?: string; body?: string | null; details?: Detail[]; image?: Photo & { width: number; height: number } };
 export type ProjectPageData = {
   id: string;
   name: string;
@@ -370,7 +370,7 @@ export const WINE_PAGE: ProjectPageData = {
   kind: wine.kind,
   description: [
     "Ori Tsolikouri is a single grape blend: two kinds of Tsolikouri in one bottle. A third is Golden Tsolikouri from Imereti, two thirds Green Tsolikouri from Lechkhumi.",
-    "Bright, fresh, acidic, stark, crunchy, salty, intense. Fresh, acidic and white, like the label says.",
+    "Bright, fresh, acidic, stark, crunchy, salty, intense.",
   ],
   links: [],
   sections: [
@@ -381,9 +381,22 @@ export const WINE_PAGE: ProjectPageData = {
         { label: "Name", value: "Ori Tsolikouri" },
         { label: "Style", value: "Natural white" },
         { label: "Vintage", value: "2025" },
-        { label: "Bottles", value: "222" },
+        { label: "Bottles", value: "222, each numbered" },
+        { label: "Alcohol", value: "11% ABV" },
+        { label: "Made with", value: "Vintners & Vagabonds" },
         { label: "Release", value: "December 2026" },
       ],
+    },
+    {
+      id: "the-label",
+      title: "The label",
+      aside: "First release",
+      image: {
+        src: "/kent/photos/wine-label-2025.webp",
+        alt: "The label for Ori Tsolikouri 2025: the name in dark letters on lime green above a soft lilac field, and on a white panel the blend, a circle for the bottle number out of 222, and a playful collaboration between KENT.FYI and Vintners & Vagabonds",
+        width: 2000,
+        height: 983,
+      },
     },
     {
       id: "the-grape",
@@ -408,7 +421,6 @@ export const WINE_PAGE: ProjectPageData = {
   ],
   photos: [
     wine.photo,
-    { src: "/kent/photos/wine-label.webp", alt: "The label: Fresh Acidyc White, Ori Tsolikouri, in black on lilac" },
     { src: "/kent/photos/wine-chat-plans.webp", alt: "A screenshot of the IGAVI x KENT.FYI group chat planning releases: 222 bottles of Ori Tsolikouri in November, more in spring and fall" },
     { src: "/kent/photos/winery-thief.webp", alt: "Kent filming as the winemaker draws wine from a barrel with a glass thief at the cellar door" },
     { src: "/kent/photos/winery-taste.webp", alt: "Kent nosing a glass of white wine outside the stone cellar" },

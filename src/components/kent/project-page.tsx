@@ -15,7 +15,7 @@ export function ProjectPage({ page }: { page: ProjectPageData }) {
   // what Kent hasn't given yet stays off the page: empty rows go, and a section with nothing left goes too
   const sections = page.sections
     .map((s) => ({ ...s, details: s.details?.filter((d) => d.value !== null) }))
-    .filter((s) => (s.details?.length ?? 0) > 0 || s.body);
+    .filter((s) => (s.details?.length ?? 0) > 0 || s.body || s.image);
 
   return (
     <>
@@ -70,6 +70,16 @@ export function ProjectPage({ page }: { page: ProjectPageData }) {
                       </div>
                     ))}
                   </dl>
+                )}
+                {s.image && (
+                  <Image
+                    src={s.image.src}
+                    alt={s.image.alt}
+                    width={s.image.width}
+                    height={s.image.height}
+                    sizes="(min-width: 1024px) 58vw, 100vw"
+                    className="mt-[clamp(16px,2vw,28px)] h-auto w-full"
+                  />
                 )}
                 {s.body && <p className="t-lead mt-4 max-w-[60ch] text-fg/85">{s.body}</p>}
               </section>
